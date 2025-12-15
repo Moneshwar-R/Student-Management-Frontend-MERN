@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { getStudents } from "../api"
+import { deleteStudent } from "../api"
 
 
 const StudentList=()=>{
@@ -13,6 +14,10 @@ const StudentList=()=>{
     useEffect(()=>{
         loadStudents()
     },[])
+    const removeStudent=async (rollno)=>{
+        await deleteStudent(rollno)
+        loadStudents()
+    }
     return(
         <>
             <h1>Student List</h1>
@@ -34,6 +39,12 @@ const StudentList=()=>{
                                 <td>{student.rollno}</td>
                                 <td>{student.name}</td>
                                 <td>{student.email}</td>
+                                <td>
+                                    <Link to={`/edit/${student.rollno}`}>Edit</Link>
+                                </td>
+                                <td>
+                                    <button onClick={()=>removeStudent(student.rollno)}>Delete</button>
+                                </td>
                             </tr>
                             )
                         })
